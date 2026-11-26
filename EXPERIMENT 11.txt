@@ -1,0 +1,10 @@
+git clone https://github.com/your-username/repository-name.git
+cd repository-name
+git checkout -b my-branch
+git add .
+git commit -m "Updated login page"
+git push origin my-branch
+git pull origin main
+git add .
+git commit -m "Resolved merge conflict"
+git push origin my-branch

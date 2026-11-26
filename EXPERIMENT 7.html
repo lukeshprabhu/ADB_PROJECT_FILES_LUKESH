@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment 7 - TypeScript Inheritance</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        #output {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid #4caf50;
+            margin-top: 15px;
+            font-family: monospace;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Experiment 7: TypeScript Class &amp; Inheritance</h2>
+        <h3>TypeScript Code:</h3>
+        <pre><code>class Person {
+    name: string;
+    constructor(name: string) {
+        this.name = name;
+    }
+    display(): void {
+        console.log("Name: " + this.name);
+    }
+}
+
+class Student extends Person {
+    mark: number;
+    constructor(name: string, mark: number) {
+        super(name);
+        this.mark = mark;
+    }
+    show(): void {
+        console.log("Mark: " + this.mark);
+    }
+}
+
+let s = new Student("Thiru", 90);
+s.display();
+s.show();</code></pre>
+
+        <h3>Output:</h3>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // Compiled JavaScript equivalent so it runs directly in the browser
+        class Person {
+            constructor(name) {
+                this.name = name;
+            }
+            display() {
+                console.log("Name: " + this.name);
+                logToPage("Name: " + this.name);
+            }
+        }
+
+        class Student extends Person {
+            constructor(name, mark) {
+                super(name);
+                this.mark = mark;
+            }
+            show() {
+                console.log("Mark: " + this.mark);
+                logToPage("Mark: " + this.mark);
+            }
+        }
+
+        function logToPage(message) {
+            const outputDiv = document.getElementById("output");
+            const p = document.createElement("p");
+            p.textContent = message;
+            outputDiv.appendChild(p);
+        }
+
+        let s = new Student("Thiru", 90);
+        s.display();
+        s.show();
+    </script>
+</body>
+</html>
